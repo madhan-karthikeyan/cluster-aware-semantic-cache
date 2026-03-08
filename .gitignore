@@ -2,3 +2,4 @@ venv/
 app/data/
 .env
 VIDEO_SCRIPT.md
+queries.txt

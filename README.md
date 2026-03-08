@@ -38,6 +38,39 @@ app/
   data/
     20_newsgroups/         # Dataset (20 category folders)
 ```
+## Full System Diagram
+
+```
+             ┌───────────────────────┐
+             │       User Query      │
+             └──────────┬────────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │   Embedding     │
+               │  Transformer    │
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │   GMM Cluster   │
+               └────────┬────────┘
+                        │
+                        ▼
+              ┌───────────────────┐
+              │  Semantic Cache   │
+              │ (cluster buckets) │
+              └────────┬──────────┘
+                       │
+         hit           │          miss
+       ┌───────┐       │       ┌───────────┐
+       │return │       │       │   FAISS   │
+       │cache  │       │       │  search   │
+       └───────┘       │       └─────┬─────┘
+                       │             │
+                       ▼             ▼
+                    response     cache insert
+```
 
 ## Components
 
