@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+scikit-learn
+faiss-cpu
+numpy
+pydantic
+tqdm
